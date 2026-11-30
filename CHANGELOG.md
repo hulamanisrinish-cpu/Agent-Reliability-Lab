@@ -21,6 +21,9 @@ Branding, documentation and portability only. No feature was added, removed or c
   tests and production build.
 - `docs/MIGRATION.md`: migration report, inherited-vs-modified inventory, licence assessment, test
   report and publishing commands.
+- `docs/REFERENCE-UI.md`: a labelled external reference (a third-party topology view) for a planned
+  whole-run graph view, with what implementing it would involve. Clearly marked as not this
+  project's interface.
 - `CONTRIBUTING.md` and this `CHANGELOG.md`.
 
 ### Changed

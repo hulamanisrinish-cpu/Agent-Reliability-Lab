@@ -422,6 +422,10 @@ Planned, not implemented:
 
 - Human-in-the-loop approval for write tools in live forks.
 - Aggregate tool-selection and argument-accuracy scoring.
+- A whole-run **topology view**: the decision tree here is hierarchical and per-run; an aggregated
+  graph (nodes = agents/tools/models, edges = call counts) does not exist yet. The external
+  reference in [`docs/REFERENCE-UI.md`](docs/REFERENCE-UI.md) shows the shape such a view would
+  take — it is another product's interface, not this one's.
 - Chaos testing: replay with injected tool faults (timeouts, malformed JSON, rate limits,
   prompt-injected output) and a robustness score. *(Stretch goal in the upstream plan.)*
 - Cross-provider comparison and a reproducible leaderboard with confidence intervals.
