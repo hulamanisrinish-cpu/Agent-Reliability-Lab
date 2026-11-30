@@ -1,0 +1,37 @@
+%% Agent Reliability Lab - runtime architecture.
+%% Every node names a module under src/agentlab. docs/architecture.png is the rendered form of
+%% this graph (see docs/render_architecture.py); render this file with any Mermaid toolchain:
+%%   npx @mermaid-js/mermaid-cli -i docs/architecture.mmd -o docs/architecture.png
+flowchart TD
+    T["1 Task Definition<br/>JSONL: input, expected outcome, checks<br/><code>datasets/*.jsonl</code>"]
+    E["2 Evaluation Harness<br/>loads tasks, runs them concurrently, enforces timeouts<br/><code>evals/runner.py</code>"]
+    A["3 Agent Runtime<br/>loop: model call -&gt; tool calls -&gt; results -&gt; repeat<br/><code>loop.py - run_agent()</code>"]
+    M["4 Model Provider<br/>Gemini via google-genai; responses recorded verbatim<br/><code>llm/gemini.py - llm/ratelimit.py</code>"]
+    R["5 Tool Registry<br/>@lab.tool: JSON Schema from type hints, read/write kinds<br/><code>tools.py</code>"]
+    X["6 Tool Execution<br/>tool errors returned to the model as data; retries, timeouts<br/><code>retry.py</code>"]
+    S["7 Execution Tracing<br/>each step, model call and tool call recorded as a span<br/><code>tracing.py - semconv.py</code>"]
+    V["8 Evaluation Engine<br/>programmatic checks + LLM judge; success, p50/p95, cost<br/><code>evals/tasks.py - evals/metrics.py</code>"]
+    F["9 Failure Analysis<br/>failure categories; Auto-Blame proposes the first wrong step<br/><code>evals/categories.py - blame/</code>"]
+    P["10 Replay &amp; Comparison<br/>offline replay, fork N times vs control, trajectory diff<br/><code>replay/ - fork/ - diff/</code>"]
+    D["11 Dashboard &amp; Gate<br/>React UI over FastAPI; eval --gate turns failures into CI<br/><code>server.py - evals/regressions.py</code>"]
+
+    DB[("Trace Store<br/>spans and recordings<br/>SQLite .agentlab/lab.db<br/>or a remote lab server")]
+    EV["Reported evidence<br/>success rate - latency p50/p95<br/>cost per task - failure mix<br/>blame step + p-value<br/>diff: first divergence<br/>gate: exit code for CI"]
+
+    T -->|tasks| E
+    E -->|run| A
+    A -->|prompt| M
+    M -->|tool schema| R
+    R -->|call| X
+    X -->|result| S
+    S -->|span| V
+    V -->|score| F
+    F -->|blame| P
+    P -->|replay| D
+
+    S -. writes .-> DB
+    DB -. reads .-> P
+    V -.-> EV
+    F -.-> EV
+    P -.-> EV
+    D -.-> EV

@@ -1,0 +1,24 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.db
+dist/
+.agentlab/
+
+# Per-company pitch notes: private (decisions.md D-055)
+pitch/private/
+
+# The read-only demo's data, unpacked from ui/static-data.tar.gz (D-058)
+ui/static/
+
+# Dashboard build output and dependencies (both rebuilt by CI)
+node_modules/
+ui/dist/
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/

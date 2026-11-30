@@ -1,0 +1,5 @@
+# The read-only demo (D-057): the UI plus the JSON that `lab export-static` wrote to
+# ui/static/data. No backend. For a live backend instead, see DEPLOY.md.
+[build]
+  command = "npm run build:static"
+  publish = "dist"
